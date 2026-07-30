@@ -31,3 +31,17 @@ if (heroVideo) {
     heroObserver.observe(heroVideo);
   }
 }
+const chatBtn = document.querySelector(".chat-btn");
+const hero = document.querySelector(".hero");
+
+window.addEventListener("scroll", () => {
+    const heroBottom = hero.offsetTop + hero.offsetHeight;
+
+    if (window.scrollY > heroBottom - 100) {
+        chatBtn.style.opacity = "0";
+        chatBtn.style.pointerEvents = "none";
+    } else {
+        chatBtn.style.opacity = "1";
+        chatBtn.style.pointerEvents = "auto";
+    }
+});

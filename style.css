@@ -688,3 +688,45 @@ footer{
 .chat-btn:hover{
     transform: scale(1.1);
 }
+/* Hide chat button on mobile */
+@media (max-width: 768px) {
+  .chat-btn {
+    display: none !important;
+  }
+}
+.chat-btn {
+    animation: glow 2s infinite;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 10px rgba(79,227,209,.4);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(79,227,209,.9);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(79,227,209,.4);
+    }
+}
+.chat-btn::after{
+    content:"Contact Me";
+    position:absolute;
+    right:75px;
+    top:50%;
+    transform:translateY(-50%);
+    background:#111827;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13px;
+    white-space:nowrap;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.chat-btn:hover::after{
+    opacity:1;
+    visibility:visible;
+}
