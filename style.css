@@ -467,6 +467,59 @@ section{
   100%{ stroke-dashoffset:-600; }
 }
 
+/* map route visual (annsetu project) */
+.map-visual{ width:100%; }
+.map-visual svg{ width:100%; height:auto; overflow:visible; }
+.route-path{
+  stroke:var(--accent);
+  stroke-width:2.5;
+  stroke-dasharray:8 9;
+  animation:route-dash 1.4s linear infinite;
+}
+@keyframes route-dash{
+  to{ stroke-dashoffset:-34; }
+}
+.pin path{ fill:var(--accent-2); }
+.pin-dot{ fill:var(--bg-alt); }
+.pin-start{ animation:pin-bounce 2.6s ease-in-out infinite; }
+.pin-end{ animation:pin-bounce 2.6s ease-in-out infinite 0.3s; }
+@keyframes pin-bounce{
+  0%,100%{ transform:translate(var(--tx,0),var(--ty,0)); }
+  50%{ transform:translate(var(--tx,0),calc(var(--ty,0) - 6px)); }
+}
+.pin-start{ --tx:40px; --ty:140px; }
+.pin-end{ --tx:262px; --ty:28px; }
+.plate-ring{
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:2;
+  opacity:0.6;
+}
+.plate-ring-inner{ opacity:0.35; }
+
+/* moving food delivery box */
+.food-box rect{
+  fill:var(--accent);
+  stroke:var(--bg-alt);
+  stroke-width:1.5;
+}
+.food-box .box-lid{
+  fill:var(--accent);
+  opacity:0.75;
+}
+.food-box .steam{
+  stroke:var(--accent);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  opacity:0.6;
+  animation:steam-rise 1.6s ease-in-out infinite;
+}
+.food-box .s2{ animation-delay:0.4s; }
+@keyframes steam-rise{
+  0%,100%{ opacity:0.15; transform:translateY(0); }
+  50%{ opacity:0.6; transform:translateY(-2px); }
+}
+
 /* rows visual (netflix clone project) */
 .rows-visual{ width:100%; display:flex; flex-direction:column; gap:12px; }
 .rows-visual .row-label{
